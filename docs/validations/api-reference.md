@@ -102,3 +102,20 @@ Methods available on most schemas to change their behavior.
 | `Infer<typeof T>` | TypeScript utility to extract the output type of a schema. |
 | `InferInput<typeof T>` | Extracts the input type of a schema. |
 | `InferOutput<typeof T>` | Extracts the output type of a schema (same as `Infer`). |
+
+## Typed object composition
+
+Object helpers preserve field inference and optionality:
+
+```ts
+import { h, type Infer } from "@hedystia/validations";
+
+const user = h.object({ id: h.string(), name: h.string(), note: h.string().optional() }).strict();
+const summary = user.pick(["id", "note"]);
+const withoutName = user.omit(["name"]);
+const numericId = user.extend({ id: h.number() });
+const merged = user.merge(h.object({ active: h.boolean() }));
+type Summary = Infer<typeof summary>; // { id: string; note?: string }
+```
+
+`extend` and `merge` replace overlapping field types rather than intersecting incompatible values. Derived schemas preserve the left-hand schema's strict or passthrough policy and do not modify the original schema. Selecting an undeclared key is a TypeScript error.
