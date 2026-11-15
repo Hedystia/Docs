@@ -257,3 +257,11 @@ const client = createClient<typeof app>("http://localhost", {
 ```
 
 Dynamic path arguments are encoded as individual URL segments. Pass decoded values: `/`, `?`, `#`, percent signs and Unicode stay inside the parameter instead of changing the URL structure. Literal `.` and `..` segments still follow the native URL normalizer; do not use them as identifiers.
+
+## Compact generated contracts
+
+Generated route declarations now omit schema sections that were not supplied. Use an updated `@hedystia/client` when regenerating them. Missing request sections do not expose typed body, query or per-request header options. Declare an explicit schema, including `h.any()` when appropriate, to enable those inputs. Transport-wide headers remain available through the client factory options.
+
+Missing response and error schemas become `unknown`, so inspect or narrow the returned value before reading its fields. Path placeholders without declared params accept `string | number`; explicit params and required request schemas keep their types. Subscription fields without schemas also use `unknown`. Older full declarations and explicit `any` contracts remain supported.
+
+See [compact declarations and measured sizes](/plugins/types#declaration-size-comparison).
