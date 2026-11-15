@@ -265,3 +265,33 @@ Generated route declarations now omit schema sections that were not supplied. Us
 Missing response and error schemas become `unknown`, so inspect or narrow the returned value before reading its fields. Path placeholders without declared params accept `string | number`; explicit params and required request schemas keep their types. Subscription fields without schemas also use `unknown`. Older full declarations and explicit `any` contracts remain supported.
 
 See [compact declarations and measured sizes](/plugins/types#declaration-size-comparison).
+
+## Global schemas in nested groups
+
+Constructor-level schemas remain typed through nested `.group()` and `.use()` calls. Configure the global headers and body on the scoped Hedystia instance, then mount that instance under the main application:
+
+```ts
+import { Hedystia, h } from "hedystia";
+import { createClient } from "@hedystia/client";
+
+const scoped = new Hedystia({
+  headers: h.object({ "x-token": h.string() }),
+  body: h.object({ tenant: h.string() }),
+}).group("/v1", (v1) => v1.group("/users", (users) => users
+  .post("/create", ({ body }) => ({ tenant: body.tenant }), {
+    response: h.object({ tenant: h.string() }),
+  }),
+));
+
+const app = new Hedystia().use("/api", scoped);
+const client = createClient<typeof app>("https://example.com");
+
+await client.api.v1.users.create.post({
+  headers: { "x-token": "session-token" },
+  body: { tenant: "acme" },
+});
+```
+
+The client requires these fields with their declared types instead of widening omitted local schemas to `any`. Required global body schemas apply to POST, PUT, PATCH and DELETE; GET keeps its inherited headers without requiring a body. Local path parameter types and declared response types remain intact.
+
+The same inference works for `createClient<typeof scoped>`, mounting without a prefix, and parent globals applied to separately constructed children. Globals configured on a mounted child stay scoped to its routes and do not affect unrelated routes on the main application. Generated `.d.ts` contracts also retain the inherited headers and body.
