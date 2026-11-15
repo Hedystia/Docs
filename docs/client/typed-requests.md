@@ -234,3 +234,26 @@ client.feed.subscribe(({ data, error }) => {
   }
 })
 ```
+
+## Cancellation and custom transports
+
+HTTP request options accept a native `AbortSignal`:
+
+```ts
+const controller = new AbortController();
+const request = client.users.get({ signal: controller.signal });
+controller.abort();
+const result = await request;
+```
+
+Abort and network failures return `status: 0`, `ok: false`, `data: null` and the original `error`. HTTP errors retain their actual status. Compose timeouts with `AbortSignal.timeout(milliseconds)` where supported. Cancellation affects HTTP requests; SSE and WebSocket subscriptions retain their own unsubscribe/disconnect APIs.
+
+Pass a Fetch-compatible function in the client configuration to test without a listening server:
+
+```ts
+const client = createClient<typeof app>("http://localhost", {
+  fetch: (input, init) => Promise.resolve(app.fetch(new Request(input, init))),
+});
+```
+
+Dynamic path arguments are encoded as individual URL segments. Pass decoded values: `/`, `?`, `#`, percent signs and Unicode stay inside the parameter instead of changing the URL structure. Literal `.` and `..` segments still follow the native URL normalizer; do not use them as identifiers.
