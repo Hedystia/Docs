@@ -97,3 +97,20 @@ mount(UserCard, document.getElementById("root")!);
 ```
 
 When `userId` changes, the resource automatically aborts the previous fetch and starts a new one.
+
+## Cancellation and stale responses
+
+The fetcher receives a native `AbortSignal` as its second argument. Forward it to `fetch` to stop superseded network work:
+
+```ts
+const resource = load(
+  () => val(userId),
+  async (id, signal) => {
+    const response = await fetch(`/api/users/${encodeURIComponent(id)}`, { signal });
+    if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+    return response.json();
+  },
+);
+```
+
+Changing the key aborts the previous request. Late successes and errors are ignored even if a fetcher does not honor the signal. A resource created inside a reactive owner aborts its request when that owner is disposed. One-argument fetchers continue to work. Retrying clears the previous error and sets loading while keeping the last successful data. An `AbortError` from the active fetcher is reported as an error unless the resource's own signal was cancelled.
