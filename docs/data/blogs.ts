@@ -12,7 +12,7 @@ export const blogs: Blog[] = [
     href: "/blog/2.5",
     cover: "/blog/2.5/cover.png",
     detail:
-      "New Router and Query packages, zero-JavaScript static pages, native DOM hydration, and improved Astro islands",
+      "New Router and Query packages, static islands, native DOM hydration, and smaller generated type declarations",
     date: "15 November 2026",
   },
   {
