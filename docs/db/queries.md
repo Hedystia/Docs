@@ -253,3 +253,7 @@ const db = database({
   // ...
 });
 ```
+
+## Predictable memory-cache boundaries
+
+The query cache requires a positive integer `maxEntries`. Updating an existing key at capacity does not evict an unrelated entry. Cache entries expire at the exact TTL boundary; non-positive or non-finite TTL values do not retain that entry. These guarantees apply to the process-local memory cache and do not add distributed cache consistency or change driver transaction semantics.
