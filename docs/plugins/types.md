@@ -239,4 +239,65 @@ const declaration = generateTypesContent(routes);
 await generateTypes(routes, "./routes.d.ts");
 ```
 
-The content API returns the same `AppRoutes` declaration as the file API without writing to disk. Every route includes params, query, body, headers, response, data, error and message sections. Paths, property keys and string literals are escaped into valid TypeScript. Unsupported schema conversions still emit `any`; review generated declarations when using other schema families.
+The content API returns the same `AppRoutes` declaration as the file API without writing to disk. Every route includes method and path. Schema sections are emitted only when supplied; raw undefined and null omit them. Paths, property keys and string literals are escaped into valid TypeScript. Unsupported schema conversions still emit `any`; review generated declarations when using other schema families.
+
+## Compact route declarations
+
+The generator omits absent schema sections instead of inserting placeholder `any` fields. This applies to `generateTypesContent`, `generateTypes` and the server's `buildTypes` entry point.
+
+```ts
+import { generateTypesContent } from "@hedystia/types";
+
+const declaration = generateTypesContent([{ method: "GET", path: "/health" }]);
+```
+
+The declaration contains only:
+
+```ts
+export type AppRoutes=[{method:"GET";path:"/health"}];
+```
+
+Raw `undefined` and `null` mean no schema. Explicit `h.any()`, `h.unknown()`, `h.null()`, `h.undefined()`, `h.void()` and `h.never()` remain present with their corresponding TypeScript types. Optional and nested schemas keep their existing meaning. Unsupported defined schemas still emit `any`; they are not discarded just because their conversion falls back to `any`.
+
+The server keeps absent route schemas absent internally, preserves configured global request schemas when a route has no local replacement, and forwards declared subscription message schemas to the generator.
+
+### Client compatibility
+
+Upgrade `@hedystia/client` together with regenerated declarations. The client interprets missing request sections as not declared, so it does not invent `body`, `query` or per-request `headers` options for them. Explicitly declare a schema to expose one of those options; `h.any()` provides a permissive contract when that is intentional. Global client transport headers can still be set through `createClient` options.
+
+Missing response and error schemas are `unknown`, because absence of a schema does not prove that the server returns nothing. Narrow those values before accessing their properties. Undeclared path parameter types fall back to `string | number`, while declared parameter types remain enforced. Subscription data, errors and messages without schemas also default to `unknown`.
+
+Existing full declarations with explicit `any` properties remain supported. This is a declaration-format and typing improvement; it does not change HTTP payloads or add a client runtime parser.
+
+### Swagger compatibility
+
+Swagger uses the server's runtime route schemas, not erased `.d.ts` files. Absent request schemas do not create request-body or parameter sections, and an absent response schema leaves the required success response without a fabricated content schema. Explicit unconstrained schemas remain represented as `{}`. URL placeholders still become required string path parameters when no params schema is supplied, and configured global request schemas remain documented.
+
+## Declaration size comparison
+
+Measured against the generator at commit `f2604fb`, using identical route paths and schemas before and after the change. Sizes include the generated-file header and use UTF-8 bytes. Gzip uses Node's default `gzipSync` settings; the measurements used Node 26.12.0 and zlib 1.3.2.
+
+| Fixture | Before | Compact | Reduction | Gzip before | Gzip compact |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Five HTTP routes | 783 B | 452 B | 42.27% | 257 B | 216 B |
+| 1,000 routes without schemas | 118,952 B | 32,952 B | 72.30% | 3,016 B | 2,477 B |
+| 1,000 routes with response schemas | 138,952 B | 65,952 B | 52.54% | 3,172 B | 2,746 B |
+| One fully declared route | 181 B | 181 B | 0% | 151 B | 151 B |
+
+The five-route fixture is the route set in `Tests/server/build.test.ts`. The synthetic fixtures use `GET /items/0` through `GET /items/999`; the response-schema variant adds `{ id: number; name: string }` to each route. The fully declared control uses `POST /complete` with all eight schema sections explicitly set to `h.any()` and therefore loses no fields.
+
+For example, measure the schema-free fixture against each built version with:
+
+```ts
+import { gzipSync } from "node:zlib";
+import { generateTypesContent } from "@hedystia/types";
+
+const routes = Array.from({ length: 1000 }, (_, index) => ({
+  method: "GET",
+  path: `/items/${index}`,
+}));
+const content = generateTypesContent(routes);
+console.log({ bytes: Buffer.byteLength(content), gzipBytes: gzipSync(content).byteLength });
+```
+
+These are declaration-file savings, not browser JavaScript bundle savings or a compiler-speed benchmark. TypeScript types are erased from runtime code, and savings depend on how many schema sections your routes actually declare.
