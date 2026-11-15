@@ -202,6 +202,8 @@ export default defineConfig({
           items: [
             { text: "Overview", link: "/client/overview" },
             { text: "Typed Requests", link: "/client/typed-requests" },
+            { text: "Reactive Queries", link: "/client/query" },
+            { text: "View Router", link: "/client/router" },
           ],
         },
         {
@@ -212,6 +214,8 @@ export default defineConfig({
             { text: "Types", link: "/plugins/types" },
             { text: "Swagger", link: "/plugins/swagger" },
             { text: "Adapter", link: "/plugins/adapter" },
+            { text: "Astro", link: "/plugins/astro" },
+            { text: "Better Auth", link: "/plugins/better-auth" },
           ],
         },
       ],
@@ -376,6 +380,7 @@ export default defineConfig({
           collapsed: false,
           items: [
             { text: "Render", link: "/view/render/render" },
+            { text: "Static Builds & Islands", link: "/view/render/static" },
             { text: "Lifecycle", link: "/view/lifecycle/lifecycle" },
           ],
         },
