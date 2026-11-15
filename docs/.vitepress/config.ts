@@ -8,7 +8,7 @@ import { defineConfig } from "vitepress";
 import lightbox from "vitepress-plugin-lightbox";
 
 const description =
-  "Hedystia is a modern TypeScript backend framework with end-to-end type safety, real-time subscriptions, and an intuitive developer experience.";
+  "Hedystia is a TypeScript ecosystem for APIs, databases and reactive interfaces, with an ORM, UI, routing, caching, validation and integrations.";
 
 export default defineConfig({
   lang: "en-US",
@@ -86,7 +86,7 @@ export default defineConfig({
       "meta",
       {
         property: "og:title",
-        content: "Hedystia - End-to-End Type Safe Framework",
+        content: "Hedystia - TypeScript Ecosystem for APIs, Data and UI",
       },
     ],
     [
