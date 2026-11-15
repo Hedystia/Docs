@@ -2,9 +2,9 @@
 
 **Two new packages, static HTML without browser JavaScript, and interactive islands that preserve the server DOM.**
 
-The next minor release after Hedystia 2.4 is **2.5.0**. This update brings typed application routing and shared query caching to View, adds standalone static-site builds, and improves Astro islands with native DOM hydration.
+The next minor release after Hedystia 2.4 is **2.5**. This update brings typed application routing and shared query caching to View, adds standalone static-site builds, and improves Astro islands with native DOM hydration.
 
-Announcement prepared on **15 November 2026**. Package publication is a separate release step.
+Released on **15 November 2026.**
 
 ## @hedystia/router: typed navigation and lazy routes
 
