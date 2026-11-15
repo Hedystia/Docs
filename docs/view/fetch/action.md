@@ -90,3 +90,9 @@ function SaveForm() {
 
 mount(SaveForm, document.getElementById("root")!);
 ```
+
+## Direct calls and concurrent actions
+
+An action is callable: `await save(args)` and `await save.run(args)` invoke the same operation. Synchronous exceptions become rejected promises and always release the loading state.
+
+When calls overlap, loading stays true until every pending call settles. The latest-started call owns the exposed data and error; a slower older call cannot overwrite that state. Each caller still receives its own result or rejection. Query mutations reuse these same guarantees.
