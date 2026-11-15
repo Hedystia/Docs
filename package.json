@@ -3,7 +3,11 @@
   "version": "0.0.1",
   "description": "",
   "type": "module",
-  "author": "Hedystia",
+  "author": {
+    "name": "Hedystia",
+    "email": "contact@hedystia.com",
+    "url": "https://github.com/Hedystia"
+  },
   "license": "MIT",
   "dependencies": {
     "@hedystia/adapter": "^2.4.0",
