@@ -105,7 +105,7 @@ Zero-JavaScript output applies to static pages without interactive islands, auth
 
 Generated `AppRoutes` declarations now include only schema sections that were actually supplied. A route with no schemas compiles to `{method:"GET";path:"/health"}` instead of carrying eight unused `any` properties. The in-memory generator, file writer and server `buildTypes` entry point share this format.
 
-Defined schemas are preserved, including explicit `any`, `unknown`, `null`, `undefined`, `void` and `never`. Configured global request schemas and declared subscription messages are retained. Update the client alongside regenerated declarations: absent request sections stay absent, untyped responses and errors become `unknown`, and URL parameters without a schema accept `string | number`. Existing full declarations remain supported.
+Defined schemas are preserved, including explicit `any`, `unknown`, `null`, `undefined`, `void` and `never`. Configured global request schemas and declared subscription messages are retained. Update the client alongside regenerated declarations: absent request sections stay absent, untyped responses and errors become `unknown`, and URL parameters without a schema accept `string | number`. Existing full declarations remain supported. Nested `.group()` and `.use()` calls now preserve constructor-level global header and body types in `createClient<typeof app>`, including required request options, typed path parameters and scoped inheritance.
 
 Swagger also omits absent request sections and fabricated response content. It retains the required success response, explicit unconstrained schemas, global request schemas and required path parameters inferred from the URL.
 
@@ -137,7 +137,7 @@ This update also improves existing packages:
 
 The focused Router, Query, View and Astro suite passed **258 tests**, including real static-site and Astro production builds. TypeScript contracts, linting and builds for all 13 buildable workspace packages passed as well.
 
-The compact declaration pipeline also passed a focused **150-test** suite covering type generation, actual generated-client compilation, server request behavior and OpenAPI contracts.
+The combined type, client, server and OpenAPI suite passed **160 focused tests**, including ten regression cases for global schema inheritance through nested groups, direct scoped clients, prefixed and unprefixed mounts, all body-bearing HTTP methods, invalid inputs and compatibility outside global scopes. Compiler contracts also check required fields, path literals, local parameter types and response types.
 
 The broader suite's local HTTP/WebSocket tests could not be validated in the restricted development environment because opening local ports returned `EPERM`. These focused results do not claim a completely passing network integration suite or a performance benchmark against other frameworks.
 
