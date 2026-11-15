@@ -216,3 +216,19 @@ import { detectRuntime, isBun } from "@hedystia/ws";
 | `WSData` | User-attached state shape (`object`) |
 | `WSMessage` | `string \| ArrayBuffer \| Uint8Array` |
 | `Runtime` | `"bun" \| "node" \| "deno" \| "browser" \| "unknown"` |
+
+## Binary delivery and queue visibility
+
+```ts
+import { WebSocketClient } from "@hedystia/ws/client";
+
+const socket = new WebSocketClient("wss://example.com/events");
+socket.binaryType = "arraybuffer";
+socket.onmessage = (event) => {
+  if (event.data instanceof ArrayBuffer) console.log(new Uint8Array(event.data));
+};
+// Inspect before sending from your application's producer:
+console.log(socket.bufferedAmount);
+```
+
+`binaryType` forwards the native socket's `"blob"` or `"arraybuffer"` delivery mode. `bufferedAmount` is a live read-only count of bytes queued by the runtime. It does not automatically throttle sends or cap the queue; applications must choose their own producer policy. These client controls do not change server backpressure behavior.
