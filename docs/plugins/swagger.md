@@ -210,3 +210,18 @@ const app = new Hedystia()
 app.use('/swagger', swaggerPlugin.plugin(app))
 app.listen(3000)
 ```
+
+## Custom header parameters
+
+Route `headers` schemas now appear in the generated OpenAPI document alongside path and query parameters:
+
+```ts
+app.get("/private", () => ({ ok: true }), {
+  headers: h.object({
+    "x-api-key": h.string(),
+    "x-trace-id": h.string().optional(),
+  }),
+});
+```
+
+Required and optional headers retain their requiredness. OpenAPI reserves `Authorization`, `Accept` and `Content-Type`, so these names are omitted from header parameters, regardless of casing. Model authentication with OpenAPI security schemes rather than an Authorization header parameter.
