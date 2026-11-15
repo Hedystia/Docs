@@ -297,3 +297,7 @@ test: async ({ createRequest, expect }) => {
 ## When to Use Separate Test Files
 
 For complex scenarios, integration tests, or multiple test suites, use a separate test file with your testing framework (Bun, Vitest, Jest, etc.) to maintain clarity and organization.
+
+## Request fidelity in embedded route tests
+
+`runTests()` invokes your routes without opening a listening port. Its `createRequest` helper sends JSON content type for all defined JSON bodies, including `false`, `0`, `""` and `null`. Each path parameter is substituted as an entire named segment and URL-encoded independently, so names such as `id` and `id2` cannot replace each other accidentally. Use `ctx.rawBody` to inspect the original bytes after the framework parses the request.
