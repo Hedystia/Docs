@@ -8,6 +8,14 @@ export interface Blog {
 
 export const blogs: Blog[] = [
   {
+    title: "Hedystia 2.5 - Typed Routing, Smart Caching & Static Islands",
+    href: "/blog/2.5",
+    cover: "/blog/2.5/cover.png",
+    detail:
+      "New Router and Query packages, zero-JavaScript static pages, native DOM hydration, and improved Astro islands",
+    date: "15 November 2026",
+  },
+  {
     title: "Hedystia 2.4 - Secure APIs, Dialect-Aware Data, and Stronger Types",
     href: "/blog/2.4",
     cover: "/blog/2.4/cover.png",
