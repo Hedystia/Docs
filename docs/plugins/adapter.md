@@ -114,3 +114,11 @@ test('GET /greet returns expected data', async () => {
 ```
 
 This pattern is useful for verifying route behavior, response shapes, and error handling — all without binding to a port.
+
+## Node and Vercel streaming fidelity
+
+`toNodeHandler()` accepts a native, unread Node request stream as well as pre-parsed request bodies. Text and byte bodies are preserved; other parsed values, including `false`, `0` and `null`, are JSON-serialized. GET and HEAD requests do not forward a body. `toVercel()` uses the same conversion while retaining Vercel's forwarded origin.
+
+Response bodies are piped through Node's native `pipeline`, honoring backpressure and cancelling the producer if the destination fails. SSE can deliver its first chunk before the stream closes. Separate `Set-Cookie` values are forwarded as an array, including cookie expiry attributes containing commas. Internal errors are logged and a generic error body is returned if headers have not been sent; an already-started response is destroyed on failure.
+
+Lambda responses remain buffered. These guarantees describe the Node and Vercel handlers, not every runtime's transport.
