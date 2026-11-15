@@ -69,3 +69,8 @@ const app = new Hedystia()
   .get('/hello', () => 'Hello!')
   .listen(3000)
 ```
+
+## Framework integrations
+
+- [Astro integration](/plugins/astro): reactive View islands, server rendering and navigation cleanup.
+- [Better Auth integration](/plugins/better-auth): authentication storage, generated schemas and validated pagination.
