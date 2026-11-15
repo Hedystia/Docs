@@ -225,3 +225,9 @@ app.get("/private", () => ({ ok: true }), {
 ```
 
 Required and optional headers retain their requiredness. OpenAPI reserves `Authorization`, `Accept` and `Content-Type`, so these names are omitted from header parameters, regardless of casing. Model authentication with OpenAPI security schemes rather than an Authorization header parameter.
+
+## Routes without schemas
+
+Swagger reads runtime schemas independently of compact TypeScript declarations. Missing body, query and header schemas do not produce placeholder OpenAPI sections. Without a response schema, the required success response contains its description and no fabricated content schema. An explicitly declared unconstrained schema still appears as `{}`.
+
+A path such as `/users/:id` still requires a path parameter. If no params schema describes `id`, Swagger infers a required string parameter from the URL; declared parameter schemas remain authoritative. Global request schemas are retained when the route has no local schema for that section.
