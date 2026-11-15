@@ -223,3 +223,20 @@ console.log('✓ Types generated')
 - **No context switching** — IDE autocomplete instead of API docs
 - **Refactoring** — Rename endpoints and find all usages
 - **Team productivity** — Frontend devs get instant feedback
+
+## Generate declarations in memory
+
+```ts
+import { generateTypesContent, generateTypes } from "@hedystia/types";
+import { h } from "@hedystia/validations";
+
+const routes = [{
+  method: "SUB", path: "/events",
+  data: h.object({ text: h.string() }),
+  message: h.object({ topic: h.string() }),
+}];
+const declaration = generateTypesContent(routes);
+await generateTypes(routes, "./routes.d.ts");
+```
+
+The content API returns the same `AppRoutes` declaration as the file API without writing to disk. Every route includes params, query, body, headers, response, data, error and message sections. Paths, property keys and string literals are escaped into valid TypeScript. Unsupported schema conversions still emit `any`; review generated declarations when using other schema families.
