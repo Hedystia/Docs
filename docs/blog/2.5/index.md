@@ -101,20 +101,43 @@ The first activation hydrates server DOM in place and preserves Astro slots and 
 
 Zero-JavaScript output applies to static pages without interactive islands, authored scripts or Astro's client router. Astro continues to own page navigation; use the View SPA router for a separate application root.
 
+## Compact type builds: no unused `any` placeholders
+
+Generated `AppRoutes` declarations now include only schema sections that were actually supplied. A route with no schemas compiles to `{method:"GET";path:"/health"}` instead of carrying eight unused `any` properties. The in-memory generator, file writer and server `buildTypes` entry point share this format.
+
+Defined schemas are preserved, including explicit `any`, `unknown`, `null`, `undefined`, `void` and `never`. Configured global request schemas and declared subscription messages are retained. Update the client alongside regenerated declarations: absent request sections stay absent, untyped responses and errors become `unknown`, and URL parameters without a schema accept `string | number`. Existing full declarations remain supported.
+
+Swagger also omits absent request sections and fabricated response content. It retains the required success response, explicit unconstrained schemas, global request schemas and required path parameters inferred from the URL.
+
+### Before and after
+
+The same fixtures were measured against the previous generator at `f2604fb` and the compact generator, including the declaration header:
+
+| Generated `.d.ts` fixture | Before | After | Smaller by |
+| --- | ---: | ---: | ---: |
+| Five HTTP routes | 783 B | 452 B | 42.27% |
+| 1,000 routes without schemas | 118,952 B | 32,952 B | 72.30% |
+| 1,000 routes with response schemas | 138,952 B | 65,952 B | 52.54% |
+| One fully declared route | 181 B | 181 B | 0% |
+
+For the five-route fixture, gzip size also drops from **257 B to 216 B**. These are generated declaration-file measurements, not JavaScript bundle or runtime-performance claims. Fully declared routes retain every field. See the [fixture definitions and reproduction steps](/plugins/types#declaration-size-comparison).
+
 ## Reliability across the ecosystem
 
 This update also improves existing packages:
 
 - **View resources and actions:** cancellation, stale-response protection, ownership cleanup and concurrent action state.
 - **HTTP client:** request controls and clearer abort and error behavior.
-- **Node adapter and server:** streaming and embedded-request fidelity.
+- **Node adapter and server:** streaming, embedded-request fidelity and consistent global-header validation.
 - **Database and Better Auth:** cache boundaries, pagination and adapter behavior.
-- **Validation and generated types:** object inference and portable contract generation.
+- **Validation and generated types:** object inference, portable contract generation and compact declarations without absent-schema placeholders.
 - **Swagger and WebSocket:** clearer contracts and native client controls.
 
 ## Validation
 
 The focused Router, Query, View and Astro suite passed **258 tests**, including real static-site and Astro production builds. TypeScript contracts, linting and builds for all 13 buildable workspace packages passed as well.
+
+The compact declaration pipeline also passed a focused **150-test** suite covering type generation, actual generated-client compilation, server request behavior and OpenAPI contracts.
 
 The broader suite's local HTTP/WebSocket tests could not be validated in the restricted development environment because opening local ports returned `EPERM`. These focused results do not claim a completely passing network integration suite or a performance benchmark against other frameworks.
 
