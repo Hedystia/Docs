@@ -4,7 +4,7 @@
 
 The next minor release after Hedystia 2.4 is **2.5**. This update brings typed application routing and shared query caching to View, adds standalone static-site builds, and improves Astro islands with native DOM hydration.
 
-Released on **17 November 2026.**
+Released on **18 November 2026.**
 
 ## @hedystia/router: typed navigation and lazy routes
 
