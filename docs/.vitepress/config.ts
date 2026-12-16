@@ -385,6 +385,17 @@ export default defineConfig({
           ],
         },
         {
+          text: "Component API",
+          collapsed: false,
+          items: [
+            { text: "Overview", link: "/view/api/overview" },
+            { text: "Hooks", link: "/view/api/hooks" },
+            { text: "Components", link: "/view/api/components" },
+            { text: "Rendering", link: "/view/api/rendering" },
+            { text: "Server Rendering", link: "/view/api/server" },
+          ],
+        },
+        {
           text: "Utilities",
           collapsed: false,
           items: [
