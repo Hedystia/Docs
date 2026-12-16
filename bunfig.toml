@@ -2,6 +2,19 @@ telemetry = false
 
 [install]
 minimumReleaseAge = 86400
+minimumReleaseAgeExcludes = [
+  "hedystia",
+  "@hedystia/adapter",
+  "@hedystia/astro",
+  "@hedystia/client",
+  "@hedystia/db",
+  "@hedystia/ws",
+  "@hedystia/better-auth",
+  "@hedystia/swagger",
+  "@hedystia/validations",
+  "@hedystia/types",
+  "@hedystia/view",
+]
 exact = true
 saveTextLockfile = true
 ignoreScripts = true
