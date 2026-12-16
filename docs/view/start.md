@@ -72,8 +72,31 @@ const app = mount(App, document.getElementById("root")!);
 app.dispose();
 ```
 
+## Component API
+
+For hooks, class components and element helpers, import from `@hedystia/view/api`:
+
+```tsx
+import { createRoot, useState } from "@hedystia/view/api";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <button type="button" onClick={() => setCount((value) => value + 1)}>
+      Count: {count}
+    </button>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(<Counter />);
+```
+
+See the **[Component API overview](/view/api/overview)** for hooks, components, rendering helpers and server streams.
+
 ## Next Steps
 
+- **[Component API](/view/api/overview)**: Hooks, components and rendering helpers
 - **[Signals](/view/signals/signals)**: `sig`, `val`, `set`, `update`, `peek`
 - **[Memo](/view/signals/memo)**: Derived/computed signals
 - **[Effects](/view/effects/on)**: Reactive side effects with `effect`, `on` and `once`
