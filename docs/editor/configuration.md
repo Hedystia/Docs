@@ -27,6 +27,33 @@ configureEditor({
     autoClosing: true,
     multiCursor: true,
     colorDecorators: true,
+    snippets: true,
+    emmet: true,
+    linkedEditing: true,
+    formatSelection: true,
+    onTypeFormatting: true,
+    autoSave: true,
+    markdownPreview: true,
+    mergeConflicts: true,
+    plugins: true,
+    workspace: true,
+    frameworks: true,
+    exportHtml: true,
+    colorPicker: true,
+    bracketGuides: true,
+    indentGuides: true,
+    touchMode: true,
+    accessibility: true,
+    largeFileOptimizations: true,
+    autoTypings: true,
+    lazyLanguages: true,
+    collaboration: true,
+    ghostText: true,
+    lsp: true,
+    diffWordLevel: true,
+    diffActions: true,
+    unicode: true,
+    wordWrap: true,
   },
   languages: {
     disabled: ["latex"],
@@ -54,6 +81,36 @@ configureEditor({
 getEditorConfig();
 resetEditorConfig();
 ```
+
+## Feature switches
+
+Every feature can be disabled globally with `configureEditor({ features: { name: false } })` or per editor with `editor.create(container, { features: { name: false } })`. Call `instance.isFeatureEnabled("name")` to check the resolved value.
+
+| Feature key | Controls |
+| --- | --- |
+| `minimap`, `folding`, `find`, `replace`, `suggest`, `quickSuggestions`, `hover`, `diagnostics`, `formatting`, `contextMenu`, `quickCommand`, `multiCursor`, `bracketMatching`, `autoClosing`, `wordBasedSuggestions`, `colorDecorators`, `links`, `stickyScroll`, `codeActions`, `parameterHints`, `inlayHints`, `semanticHighlighting`, `codeLens`, `occurrencesHighlight`, `rename`, `goToDefinition`, `findReferences`, `outline` | Core editor features. |
+| `snippets` | Snippet placeholder expansion and tab stops. |
+| `emmet` | Emmet Tab expansion for HTML and CSS. |
+| `linkedEditing` | HTML and JSX tag-range linking. |
+| `formatSelection`, `onTypeFormatting` | Selection formatting, on-type providers and paste cleanup. |
+| `autoSave` | `AutosaveController` storage writes. |
+| `markdownPreview` | `MarkdownPreview` rendering. |
+| `mergeConflicts` | `MergeConflictResolver` conflict parsing. |
+| `plugins` | `PluginHost` plugin activation. |
+| `workspace` | `EditorWorkspace` tabs, file tree and split panes. |
+| `frameworks` | React, Vue and Svelte wrapper binding. |
+| `exportHtml` | HTML export helpers. |
+| `colorPicker` | Color swatches and native picker. |
+| `bracketGuides`, `indentGuides` | Bracket and indentation guides plus bracket colorization. |
+| `touchMode`, `accessibility` | Large touch styling and screen-reader announcements. |
+| `largeFileOptimizations` | Viewport rendering for large files. |
+| `autoTypings` | Automatic type acquisition. |
+| `lazyLanguages` | Lazy language, theme and language JSON loading. |
+| `collaboration`, `ghostText`, `lsp` | Collaboration sessions, AI ghost text and LSP client. |
+| `diffWordLevel`, `diffActions` | Word-level diff decorations and change actions. |
+| `unicode`, `wordWrap` | Unicode helpers and word wrap. |
+
+See [Features](./features) and [Auto Typings](./auto-typings) for examples.
 
 The `editor` namespace exposes the same helpers:
 
@@ -104,6 +161,13 @@ const instance = editor.create(container, {
   fontSize: 14,
   fontFamily: "monospace",
   automaticLayout: true,
+  wordWrap: "on",
+  guides: { indentation: true, bracketPairs: true, highlightActiveBracketPair: true },
+  bracketPairColorization: { enabled: true },
+  stickyScroll: { enabled: true, maxLineCount: 5 },
+  touchMode: false,
+  linkedEditing: false,
+  features: { emmet: true, colorPicker: true, snippets: true },
 });
 
 instance.updateOptions({ tabSize: 4, readOnly: true });
