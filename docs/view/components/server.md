@@ -1,19 +1,19 @@
 ---
 title: Server Rendering
-description: SSR helpers and HTML streams in @hedystia/view/api/server.
+description: SSR helpers and HTML streams in @hedystia/view.
 ---
 
 # Server Rendering
 
-Import server helpers from `@hedystia/view/api/server`. They are also exported from `@hedystia/view/api` and the root `@hedystia/view` entry.
+Import server helpers from `@hedystia/view`. They are also exported from `@hedystia/view` and the root `@hedystia/view` entry.
 
 ## `renderToString(element)`
 
 Renders an element or component to an HTML string.
 
 ```tsx
-import { createElement } from "@hedystia/view/api";
-import { renderToString } from "@hedystia/view/api/server";
+import { createElement } from "@hedystia/view";
+import { renderToString } from "@hedystia/view";
 
 function Page() {
   return (
@@ -39,7 +39,7 @@ const html = renderToStaticMarkup(createElement(Page, {}));
 Returns a Web `ReadableStream<Uint8Array>` with the rendered HTML. The stream also has an `allReady` promise.
 
 ```tsx
-import { renderToReadableStream } from "@hedystia/view/api/server";
+import { renderToReadableStream } from "@hedystia/view";
 
 const stream = renderToReadableStream(page);
 await stream.allReady;
@@ -70,7 +70,7 @@ while (true) {
 Returns an object with `pipe(destination)` and `abort(reason?)`. Call `pipe` with a Node-style destination that has `write` and optional `end` or `destroy`.
 
 ```tsx
-import { renderToPipeableStream } from "@hedystia/view/api/server";
+import { renderToPipeableStream } from "@hedystia/view";
 
 const { pipe, abort } = renderToPipeableStream(page, {
   onShellReady() {
