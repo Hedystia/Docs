@@ -91,4 +91,4 @@ diff.onDidUpdateDiff(() => {
 diff.dispose();
 ```
 
-Next: [Languages](./languages), [Configuration](./configuration), [API](./api).
+Next: [Languages](./languages), [Features](./features), [Auto Typings](./auto-typings), [Configuration](./configuration), [API](./api).
