@@ -30,6 +30,38 @@ Configure your `tsconfig.json` to use the `@hedystia/view` JSX runtime:
 }
 ```
 
+## Use `@hedystia/view` as a React Replacement
+
+You can alias `react` and `react-dom` to `@hedystia/view` in your package manager, similar to `preact/compat`. Components can then import from `react` and `react-dom` directly without importing `@hedystia/view` everywhere.
+
+```json
+{
+  "dependencies": {
+    "react": "npm:@hedystia/view",
+    "react-dom": "npm:@hedystia/view"
+  }
+}
+```
+
+The package default export and its named exports (`createRoot`, `hydrateRoot`, `memo`, `Suspense`, hooks and the `Component` class) work through those aliases. `react/jsx-runtime`, `react/jsx-dev-runtime`, `react-dom/client` and `react-dom/server` also resolve to the matching View entry points.
+
+With Vite, enable the aliases through the View plugin or add them with `viewAliases()`:
+
+```ts
+import { defineConfig } from "vite";
+import { viewPlugin, viewAliases } from "@hedystia/view/vite";
+
+export default defineConfig({
+  // Option 1: the plugin adds all react/react-dom aliases and compiles JSX.
+  plugins: [...viewPlugin({ compatAliases: true }).plugins],
+
+  // Option 2: add the aliases manually instead.
+  resolve: {
+    alias: viewAliases(),
+  },
+});
+```
+
 ## Your First Component
 
 ```tsx
@@ -74,10 +106,10 @@ app.dispose();
 
 ## Component API
 
-For hooks, class components and element helpers, import from `@hedystia/view/api`:
+For hooks, class components and element helpers, import from `@hedystia/view`:
 
 ```tsx
-import { createRoot, useState } from "@hedystia/view/api";
+import { createRoot, useState } from "@hedystia/view";
 
 function Counter() {
   const [count, setCount] = useState(0);
@@ -92,11 +124,11 @@ function Counter() {
 createRoot(document.getElementById("root")!).render(<Counter />);
 ```
 
-See the **[Component API overview](/view/api/overview)** for hooks, components, rendering helpers and server streams.
+See the **[Component API overview](/view/components/overview)** for hooks, components, rendering helpers and server streams.
 
 ## Next Steps
 
-- **[Component API](/view/api/overview)**: Hooks, components and rendering helpers
+- **[Component API](/view/components/overview)**: Hooks, components and rendering helpers
 - **[Signals](/view/signals/signals)**: `sig`, `val`, `set`, `update`, `peek`
 - **[Memo](/view/signals/memo)**: Derived/computed signals
 - **[Effects](/view/effects/on)**: Reactive side effects with `effect`, `on` and `once`
