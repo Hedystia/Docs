@@ -321,6 +321,21 @@ export default defineConfig({
           ],
         },
       ],
+      "/editor/": [
+        {
+          text: "Editor",
+          items: [{ text: "Getting Started", link: "/editor/start" }],
+        },
+        {
+          text: "Guides",
+          collapsed: false,
+          items: [
+            { text: "Languages", link: "/editor/languages" },
+            { text: "Configuration", link: "/editor/configuration" },
+            { text: "API", link: "/editor/api" },
+          ],
+        },
+      ],
       "/view/": [
         {
           text: "View",
