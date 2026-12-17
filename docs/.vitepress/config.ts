@@ -331,6 +331,8 @@ export default defineConfig({
           collapsed: false,
           items: [
             { text: "Languages", link: "/editor/languages" },
+            { text: "Features", link: "/editor/features" },
+            { text: "Auto Typings", link: "/editor/auto-typings" },
             { text: "Configuration", link: "/editor/configuration" },
             { text: "API", link: "/editor/api" },
           ],
