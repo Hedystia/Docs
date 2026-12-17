@@ -1,18 +1,18 @@
 ---
 title: Rendering APIs
-description: Client rendering helpers in @hedystia/view/api.
+description: Client rendering helpers in @hedystia/view.
 ---
 
 # Rendering APIs
 
-These helpers are available from `@hedystia/view/api`, `@hedystia/view/api/render` and `@hedystia/view/api/client`.
+These helpers are available from `@hedystia/view`, `@hedystia/view` and `@hedystia/view`.
 
 ## `render(element, container)`
 
 Clears `container` and renders an element or component into it.
 
 ```tsx
-import { createElement, render } from "@hedystia/view/api";
+import { createElement, render } from "@hedystia/view";
 
 function App() {
   return <h1>Hello</h1>;
@@ -30,7 +30,7 @@ Adopts compatible server-rendered nodes in `container` and connects the element 
 Creates a root object with `render` and `unmount` methods.
 
 ```tsx
-import { createRoot } from "@hedystia/view/api/client";
+import { createRoot } from "@hedystia/view";
 
 const root = createRoot(document.getElementById("root")!);
 root.render(<App />);
@@ -42,7 +42,7 @@ root.unmount();
 Hydrates `container` with `children` and returns a root object.
 
 ```tsx
-import { hydrateRoot } from "@hedystia/view/api/client";
+import { hydrateRoot } from "@hedystia/view";
 
 const root = hydrateRoot(document.getElementById("root")!, <App />);
 ```
@@ -81,11 +81,11 @@ The component API entry also exports `mount`, `mountView` and `hydrateView` for 
 
 ## Server Rendering
 
-Server helpers are available from `@hedystia/view/api/server` and `@hedystia/view/api`:
+Server helpers are available from `@hedystia/view` and `@hedystia/view`:
 
 - `renderToString(element)`
 - `renderToStaticMarkup(element)`
 - `renderToReadableStream(element)`
 - `renderToPipeableStream(element, options?)`
 
-See **[Server Rendering](/view/api/server)** for details.
+See **[Server Rendering](/view/components/server)** for details.
