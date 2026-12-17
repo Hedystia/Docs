@@ -1,11 +1,11 @@
 ---
 title: Hooks
-description: Hook reference for @hedystia/view/api.
+description: Hook reference for @hedystia/view.
 ---
 
 # Hooks
 
-Hooks are imported from `@hedystia/view/api`. Call them inside a component function. Calling a hook gives that component its own update boundary.
+Hooks are imported from `@hedystia/view`. Call them inside a component function. Calling a hook gives that component its own update boundary.
 
 ## State and Values
 
