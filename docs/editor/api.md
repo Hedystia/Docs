@@ -77,7 +77,22 @@ diff.getDiffComputationResult();
 diff.dispose();
 ```
 
-Use `computeDiffChanges(original, modified, ignoreTrimWhitespace?)` to compare text without an editor.
+Use `computeDiffChanges(original, modified, ignoreTrimWhitespace?, ignoreAllWhitespace?, ignoreCase?)` to compare text without an editor. Use `computeWordDiff(originalLine, modifiedLine)` for word-level parts. `DiffEditor` also exposes `acceptChange(index)`, `rejectChange(index)`, `acceptAllChanges()` and `rejectAllChanges()`.
+
+## Feature Modules
+
+- Snippets and Emmet: `parseSnippet`, `toSnippet`, `expandEmmet`, `isEmmetAbbreviation`.
+- Unicode: `splitGraphemes`, `graphemeLength`, `moveOffsetByGrapheme`, `previousGraphemeRange`, `nextGraphemeRange`, `isBidirectional`.
+- Markdown: `renderMarkdown`, `escapeMarkdownHtml`, `MarkdownPreview`.
+- Conflicts: `parseMergeConflicts`, `resolveConflictText`, `MergeConflictResolver`.
+- Productivity: `AutosaveController`, `PluginHost`, `EditorWorkspace`, `exportHtml`, `exportHtmlFragment`, `createReadOnlyViewer`, `findColors`, `formatColor`, `getColorDecorations`, `renderMarkdownPreview`, `escapeHtmlText`.
+- Collaboration and AI: `CollaborationSession`, `GhostTextController`, `createMemoryTransportPair`, `WebSocketCollaborationTransport`.
+- LSP: `LspClient` with `initialize`, `bindEditor`, `request`, `notify`, `onNotification`, `handleRequest`, `complete`, `hover`, `definition`, `disconnect`, `dispose`.
+- Lazy loading: `registerLazyLanguage`, `registerLazyTokensProvider`, `loadLanguage`, `loadLanguages`, `isLanguageLoaded`, `getLazyLanguageIds`, `onDidLoadLanguage`, `loadTheme`, `loadLanguageJson`.
+- Frameworks: `bindEditorToElement`, `createReactEditor`, `createVueEditor`, `svelteEditor`, `createSvelteEditor`.
+- Auto typings: `AutoTypings`, `createAutoTypings`, `extractImportPackages`, `parsePackageJson`, `extractTypingSymbols`, `typeSourceUrl`, `typeFileUrl`, `getAutoTypingCompletions`, `getSharedTypings`, `setSharedTypings`, `clearSharedTypings`.
+
+Every feature checks global configuration. Use `configureEditor({ features: { name: false } })` or `editor.create(container, { features: { name: false } })` to disable it. See [Features](./features) and [Auto Typings](./auto-typings).
 
 ## Theming Tokens
 
