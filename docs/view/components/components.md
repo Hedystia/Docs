@@ -1,11 +1,11 @@
 ---
 title: Components
-description: Component and element helpers in @hedystia/view/api.
+description: Component and element helpers in @hedystia/view.
 ---
 
 # Components
 
-All components and helpers are imported from `@hedystia/view/api`.
+All components and helpers are imported from `@hedystia/view`.
 
 ## Elements
 
